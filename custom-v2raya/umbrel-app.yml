@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: custom-v2raya
+storage:
+  dataRoot: data
+category: networking
+name: v2rayA
+version: "2.2.6"
+tagline: VLESS и VPN-подписки с веб-интерфейсом
+description: >-
+  Универсальный VPN-клиент на базе ядра Xray с поддержкой VLESS, VMess, Trojan,
+  Shadowsocks, Hysteria2, автообновлением подписок и локальными SOCKS5/HTTP-прокси
+  для браузеров, приложений и Docker-контейнеров.
+developer: mzz2017
+website: https://v2raya.org
+dependencies: []
+repo: https://github.com/v2rayA/v2rayA
+support: https://github.com/v2rayA/v2rayA/issues
+port: 2017
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+environment:
+  - name: V2RAYA_LOG_LEVEL
+    services:
+      - web
+    note: Уровень детализации логов (trace, debug, info, warn, error)

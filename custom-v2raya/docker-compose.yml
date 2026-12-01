@@ -1,0 +1,23 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: 10.21.0.1
+      APP_PORT: 20172
+      # По умолчанию включена авторизация через экран входа UmbrelOS.
+      # Если нужна только встроенная авторизация самого v2rayA — раскомментировать:
+      # PROXY_AUTH_ADD: "false"
+
+  web:
+    image: mzz2017/v2raya:latest
+    restart: on-failure
+    privileged: true
+    network_mode: host
+    volumes:
+      - ${APP_DATA_DIR}/data:/etc/v2raya
+    environment:
+      - V2RAYA_ADDRESS=0.0.0.0:20172
+      - V2RAYA_LOG_FILE=/tmp/v2raya.log
+      - V2RAYA_LOG_LEVEL=info
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/xray
