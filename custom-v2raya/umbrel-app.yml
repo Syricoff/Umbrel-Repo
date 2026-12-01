@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: networking
 name: v2rayA
-version: "2.2.6"
+version: "2.2.6.1"
 icon: https://raw.githubusercontent.com/Syricoff/Umbrel-Repo/main/custom-v2raya/icon.svg
 tagline: VLESS и VPN-подписки с веб-интерфейсом
 description: >-
