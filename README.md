@@ -53,3 +53,20 @@ environment:
   - HTTP_PROXY=http://<IP_сервера>:20171
   - HTTPS_PROXY=http://<IP_сервера>:20171
 ```
+
+---
+
+## 4. Включение VPN на всю машину (Transparent Proxy)
+
+Контейнер `v2rayA` уже запускается с `privileged: true`, `network_mode: host` и проброшенными модулями ядра (`/lib/modules:/lib/modules:ro`), поэтому при необходимости можно направить через VPN весь трафик сервера UmbrelOS и других контейнеров:
+
+1. Убедитесь, что выбран рабочий сервер (**Select**) и ядро запущено (**Start**).
+2. Откройте **Settings** и настройте:
+   - **Transparent Proxy / System Proxy:** выберите `On: Proxy All Traffic` (или режим с разделением по правилам, например `RoutingA`).
+   - **Transparent Proxy Implementation:** `tproxy` (поддерживает TCP и UDP; если на хосте не работает `tproxy`, выберите `redirect`).
+   - **Prevent DNS Spoofing:** `Forward DNS Request` или `DoH`.
+3. Нажмите **Save and Apply**.
+
+> **Важно:**
+> - Приватные подсети (`192.168.0.0/16`, `10.0.0.0/8`, `172.16.0.0/12`, включая Docker-сеть Umbrel `10.21.0.0/16`) должны оставаться в обходе (`Direct`), чтобы не потерять локальный доступ к веб-интерфейсу UmbrelOS.
+> - Если на сервере работает Pi-hole или AdGuard Home на порту `53`, отключите перехват порта `53` в **Prevent DNS Spoofing**, чтобы избежать конфликта портов.

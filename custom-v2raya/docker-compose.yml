@@ -16,6 +16,7 @@ services:
     network_mode: host
     volumes:
       - ${APP_DATA_DIR}/data:/etc/v2raya
+      - /lib/modules:/lib/modules:ro
     environment:
       - V2RAYA_ADDRESS=0.0.0.0:20175
       - V2RAYA_LOG_FILE=/tmp/v2raya.log
